@@ -1,0 +1,56 @@
+# ---------------------------------------------------------------
+#  Site settings — edit these first
+# ---------------------------------------------------------------
+title: Fernando Oliveira            # TODO: your name as it should appear
+tagline: Software engineer          # TODO: short role / headline
+description: >-
+  Personal portfolio and blog — projects I've built and notes on what I'm learning.
+author:
+  name: Fernando Oliveira           # TODO
+  location: Your City, ST           # TODO (or delete)
+  avatar: /assets/img/avatar.svg    # swap for a photo, e.g. /assets/img/me.jpg
+
+# Social / contact links (leave blank to hide)
+social:
+  github: oliveiramnando
+  linkedin: ""                      # e.g. your-linkedin-handle
+  email: ""                         # e.g. hello@example.com
+  resume: ""                        # e.g. /assets/resume.pdf
+
+# ---------------------------------------------------------------
+#  GitHub Pages URL settings
+#  Repo "portfolio" under user "oliveiramnando" is served at
+#  https://oliveiramnando.github.io/portfolio  -> baseurl "/portfolio"
+#  If you rename the repo to "oliveiramnando.github.io", set baseurl: ""
+# ---------------------------------------------------------------
+url: "https://oliveiramnando.github.io"
+baseurl: "/portfolio"
+
+# ---------------------------------------------------------------
+#  Blog
+# ---------------------------------------------------------------
+permalink: /blog/:year/:month/:title/
+show_excerpts: true
+excerpt_separator: <!--more-->
+
+defaults:
+  - scope: { path: "", type: posts }
+    values:
+      layout: post
+
+# Plugins below are all supported natively by GitHub Pages
+plugins:
+  - jekyll-feed      # RSS feed at /feed.xml
+  - jekyll-seo-tag   # meta / social cards
+  - jekyll-sitemap   # sitemap.xml
+
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

@@ -1,0 +1,19 @@
+{% assign p = include.project %}
+<article class="card project">
+  <div class="card-top">
+    <h3>{{ p.title }}</h3>
+    {% if p.year %}<span class="muted small">{{ p.year }}</span>{% endif %}
+  </div>
+  <p>{{ p.summary }}</p>
+  {% if p.tags %}
+  <ul class="tags" aria-label="Technologies">
+    {% for t in p.tags %}<li>{{ t }}</li>{% endfor %}
+  </ul>
+  {% endif %}
+  {% capture links %}
+    {% if p.repo and p.repo != "" %}<a href="{{ p.repo }}">Code &rarr;</a>{% endif %}
+    {% if p.demo and p.demo != "" %}<a href="{{ p.demo }}">Live demo &rarr;</a>{% endif %}
+  {% endcapture %}
+  {% assign links = links | strip %}
+  {% if links != "" %}<p class="card-links">{{ links }}</p>{% endif %}
+</article>

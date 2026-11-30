@@ -1,0 +1,18 @@
+---
+layout: page
+title: Blog
+intro: Notes on projects, things I'm learning, and the occasional deep dive.
+---
+{% if site.posts.size > 0 %}
+  {% assign by_year = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in by_year %}
+    <h2 class="year-heading">{{ year.name }}</h2>
+    {% include post-list.html posts=year.items %}
+  {% endfor %}
+{% else %}
+  <p class="muted">No posts yet — the first one is on its way.</p>
+{% endif %}
+
+<p class="muted small" style="margin-top:3rem">
+  Subscribe via <a href="{{ '/feed.xml' | relative_url }}">RSS</a>.
+</p>

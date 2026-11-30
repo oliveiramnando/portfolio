@@ -1,0 +1,12 @@
+---
+layout: page
+title: Projects
+intro: Everything I've built, newest first. Edit the list in _data/projects.yml.
+permalink: /projects/
+---
+<div class="grid">
+  {% assign projects = site.data.projects | sort: "year" | reverse %}
+  {% for project in projects %}
+    {% include project-card.html project=project %}
+  {% endfor %}
+</div>

@@ -1,0 +1,16 @@
+{% comment %} Usage: include post-list.html posts=site.posts {% endcomment %}
+<ul class="post-list">
+  {% for post in include.posts %}
+  <li>
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    <div>
+      <a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      {% if post.description %}
+        <p class="muted">{{ post.description }}</p>
+      {% elsif site.show_excerpts %}
+        <p class="muted">{{ post.excerpt | strip_html | truncatewords: 28 }}</p>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,50 @@
+---
+layout: default
+---
+<section class="hero">
+  <img class="avatar" src="{{ site.author.avatar | relative_url }}" alt="Portrait of {{ site.author.name }}" width="96" height="96">
+  <p class="eyebrow">{{ site.tagline }}{% if site.author.location %} &middot; {{ site.author.location }}{% endif %}</p>
+  <h1>Hi, I'm {{ site.author.name | split: " " | first }}.<br><span class="soft">I build things for the web and beyond.</span></h1>
+  <!-- TODO: replace this intro with your own -->
+  <p class="lede">
+    This is a placeholder intro. Write two or three sentences about what you do,
+    what you care about, and what you're working on right now. Keep it human —
+    this is the first thing visitors read.
+  </p>
+  <p class="hero-links">
+    <a class="button" href="#projects">See my work</a>
+    <a class="button ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
+  </p>
+</section>
+
+<section id="projects" class="section">
+  <div class="section-head">
+    <h2>Featured projects</h2>
+    <a href="{{ '/projects/' | relative_url }}">All projects &rarr;</a>
+  </div>
+  <div class="grid">
+    {% assign featured = site.data.projects | where: "featured", true %}
+    {% for project in featured %}
+      {% include project-card.html project=project %}
+    {% endfor %}
+  </div>
+</section>
+
+<section id="writing" class="section">
+  <div class="section-head">
+    <h2>Latest writing</h2>
+    <a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+  </div>
+  {% if site.posts.size > 0 %}
+    {% assign recent = site.posts | slice: 0, 3 %}
+    {% include post-list.html posts=recent %}
+  {% else %}
+    <p class="muted">No posts yet — check back soon.</p>
+  {% endif %}
+</section>
+
+<section id="contact" class="section contact">
+  <h2>Get in touch</h2>
+  <p>I'm open to new opportunities and collaborations. The best way to reach me is below.</p>
+  <p class="social">{% include social-links.html %}</p>
+</section>

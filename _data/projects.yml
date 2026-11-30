@@ -1,0 +1,45 @@
+# ---------------------------------------------------------------
+#  Projects
+#  - featured: true  -> shown on the home page (in this order)
+#  - every project is listed on /projects/
+#  - links are optional; leave blank or delete to hide
+# ---------------------------------------------------------------
+
+- title: Project One
+  featured: true
+  year: 2026
+  summary: >-
+    One or two sentences on what it does and the problem it solves.
+    Placeholder — replace with your own project.
+  tags: [Python, FastAPI, PostgreSQL]
+  repo: https://github.com/oliveiramnando
+  demo: ""
+
+- title: Project Two
+  featured: true
+  year: 2026
+  summary: >-
+    What you built, who it's for, and one result worth bragging about
+    (users, speed-up, award, etc.).
+  tags: [TypeScript, React]
+  repo: https://github.com/oliveiramnando
+  demo: ""
+
+- title: TCP Chat
+  featured: true
+  year: 2025
+  summary: >-
+    Placeholder description — a multi-client chat server over raw TCP sockets.
+    Edit to describe your actual project.
+  tags: [Networking, Sockets]
+  repo: https://github.com/oliveiramnando/tcp-chat
+  demo: ""
+
+- title: Older Project
+  featured: false
+  year: 2024
+  summary: >-
+    Not featured on the home page, but still listed on the Projects page.
+  tags: [Rust]
+  repo: ""
+  demo: ""
