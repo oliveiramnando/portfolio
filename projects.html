@@ -1,12 +1,12 @@
 ---
 layout: page
 title: Projects
-intro: Everything I've built, newest first. Edit the list in _data/projects.yml.
+intro: Things I've built, from encrypted chat servers to finance tools, with the details behind each one.
 permalink: /projects/
 ---
+{% comment %} Projects appear in the same order as in _data/projects.yml {% endcomment %}
 <div class="grid">
-  {% assign projects = site.data.projects | sort: "year" | reverse %}
-  {% for project in projects %}
-    {% include project-card.html project=project %}
+  {% for project in site.data.projects %}
+    {% include project-card.html project=project full=true %}
   {% endfor %}
 </div>

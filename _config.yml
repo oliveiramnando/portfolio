@@ -1,19 +1,19 @@
 # ---------------------------------------------------------------
 #  Site settings — edit these first
 # ---------------------------------------------------------------
-title: Fernando Oliveira            # TODO: your name as it should appear
-tagline: Software engineer          # TODO: short role / headline
+title: Fernando Oliveira
+tagline: Backend & systems engineer
 description: >-
   Personal portfolio and blog — projects I've built and notes on what I'm learning.
 author:
-  name: Fernando Oliveira           # TODO
-  location: Your City, ST           # TODO (or delete)
+  name: Fernando Oliveira
+  location: New York, NY
   avatar: /assets/img/avatar.svg    # swap for a photo, e.g. /assets/img/me.jpg
 
 # Social / contact links (leave blank to hide)
 social:
   github: oliveiramnando
-  linkedin: ""                      # e.g. your-linkedin-handle
+  linkedin: folivei2   # e.g. your-linkedin-handle
   email: ""                         # e.g. hello@example.com
   resume: ""                        # e.g. /assets/resume.pdf
 

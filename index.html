@@ -2,49 +2,104 @@
 layout: default
 ---
 <section class="hero">
-  <img class="avatar" src="{{ site.author.avatar | relative_url }}" alt="Portrait of {{ site.author.name }}" width="96" height="96">
-  <p class="eyebrow">{{ site.tagline }}{% if site.author.location %} &middot; {{ site.author.location }}{% endif %}</p>
-  <h1>Hi, I'm {{ site.author.name | split: " " | first }}.<br><span class="soft">I build things for the web and beyond.</span></h1>
-  <!-- TODO: replace this intro with your own -->
+  <p class="prompt" aria-hidden="true"><span class="prompt-path">~/nyc</span> <span class="prompt-sign">$</span> whoami<span class="cursor"></span></p>
+  <h1>{{ site.author.name }}</h1>
+  <p class="headline">Backend &amp; systems engineer in New York.</p>
+
   <p class="lede">
-    This is a placeholder intro. Write two or three sentences about what you do,
-    what you care about, and what you're working on right now. Keep it human —
-    this is the first thing visitors read.
+    I'm a software engineer at Evolytix and a Computer Science graduate of Binghamton
+    University. I like making software fast and dependable, and figuring out why it isn't.
+    At work I build internal platforms with Next.js, TypeScript and Supabase. On my own time
+    I'm building <a href="https://github.com/oliveiramnando/tango-chat">Tango</a>, an
+    end-to-end encrypted chat server in C++20 that I took from 964 to over 400,000 messages
+    per second. I'm most interested in backend engineering, distributed systems, databases
+    and fintech.
   </p>
+
+  <ul class="status-row">
+    {% if site.author.location %}<li>{{ site.author.location }}</li>{% endif %}
+    <li class="nyc-time" hidden><span data-nyc-time></span> local</li>
+  </ul>
+
   <p class="hero-links">
-    <a class="button" href="#projects">See my work</a>
+    <a class="button" href="#projects">View projects</a>
     <a class="button ghost" href="{{ '/blog/' | relative_url }}">Read the blog</a>
   </p>
 </section>
 
 <section id="projects" class="section">
   <div class="section-head">
-    <h2>Featured projects</h2>
-    <a href="{{ '/projects/' | relative_url }}">All projects &rarr;</a>
+    <h2><span class="section-num">01</span>Featured projects</h2>
+    <a href="{{ '/projects/' | relative_url }}">all projects →</a>
   </div>
   <div class="grid">
     {% assign featured = site.data.projects | where: "featured", true %}
     {% for project in featured %}
-      {% include project-card.html project=project %}
+      {% include project-card.html project=project index=forloop.index %}
     {% endfor %}
   </div>
 </section>
 
+<section id="experience" class="section">
+  <div class="section-head">
+    <h2><span class="section-num">02</span>Experience</h2>
+    {% if site.social.linkedin != "" %}<a href="https://www.linkedin.com/in/{{ site.social.linkedin }}">linkedin →</a>{% endif %}
+  </div>
+  <ol class="xp">
+    {% for r in site.data.experience.roles %}
+      <li>
+        <div class="xp-head">
+          <h3>{{ r.org }}</h3>
+          {% if r.when and r.when != "" %}<span class="xp-when">{{ r.when }}</span>{% endif %}
+        </div>
+        {% if r.role and r.role != "" %}<p class="xp-role">{{ r.role }}{% if r.type and r.type != "" %}<span class="xp-meta"> · {{ r.type }}</span>{% endif %}{% if r.where and r.where != "" %}<span class="xp-meta"> · {{ r.where }}</span>{% endif %}</p>{% endif %}
+        {% if r.detail and r.detail != "" %}<p class="xp-detail">{{ r.detail }}</p>{% endif %}
+        {% if r.points %}<ul class="xp-points">{% for pt in r.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+      </li>
+    {% endfor %}
+  </ol>
+  {% if site.data.experience.stack %}
+  <p class="stack-label">stack</p>
+  <ul class="tags">{% for t in site.data.experience.stack %}<li>{{ t | downcase }}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+
+{% comment %}
+  "Currently" section, hidden for now. Delete this comment/endcomment pair to show it
+  again (edit the content in _data/now.yml).
+<section id="now" class="section">
+  <div class="section-head">
+    <h2><span class="section-num">03</span>Currently</h2>
+    {% if site.data.now.updated %}<span class="muted mono small">updated {{ site.data.now.updated | date: "%b %Y" }}</span>{% endif %}
+  </div>
+  <dl class="now">
+    {% for item in site.data.now.rows %}
+      <div class="now-row">
+        <dt>{{ item.key }}</dt>
+        <dd>{{ item.value }}</dd>
+      </div>
+    {% endfor %}
+  </dl>
+</section>
+{% endcomment %}
+
 <section id="writing" class="section">
   <div class="section-head">
-    <h2>Latest writing</h2>
-    <a href="{{ '/blog/' | relative_url }}">All posts &rarr;</a>
+    <h2><span class="section-num">03</span>Latest writing</h2>
+    <a href="{{ '/blog/' | relative_url }}">all posts →</a>
   </div>
   {% if site.posts.size > 0 %}
     {% assign recent = site.posts | slice: 0, 3 %}
     {% include post-list.html posts=recent %}
   {% else %}
-    <p class="muted">No posts yet — check back soon.</p>
+    <p class="muted">No posts yet. Check back soon.</p>
   {% endif %}
 </section>
 
 <section id="contact" class="section contact">
-  <h2>Get in touch</h2>
-  <p>I'm open to new opportunities and collaborations. The best way to reach me is below.</p>
+  <div class="section-head">
+    <h2><span class="section-num">04</span>Get in touch</h2>
+  </div>
+  <p>Want to talk systems, a role, or the best coffee in the city? Reach out.</p>
   <p class="social">{% include social-links.html %}</p>
 </section>

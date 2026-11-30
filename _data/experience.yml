@@ -1,0 +1,78 @@
+# ---------------------------------------------------------------
+#  Experience — shown on the home page, newest first.
+#  Optional fields: type, when, where, detail (paragraph), points (bullets).
+#  Leave a field blank or delete it to hide it.
+# ---------------------------------------------------------------
+roles:
+  - org: Evolytix
+    role: Junior Software Engineer
+    type: Full-time
+    when: Sep 2026 — now
+    where: Hybrid
+    points:
+      - >-
+        Re-engineered an inherited Python employee export with multithreaded API
+        fetching, cutting its runtime from 4 hours to as low as 99 seconds.
+      - >-
+        Build internal business apps with Next.js, TypeScript, React and Supabase:
+        a CRM, a customizable analytics dashboard, project management and time-tracking tools.
+      - >-
+        Built a multistage CRM pipeline with prospect tracking, activity logging, file
+        attachments and automated client onboarding synced to budgets.
+      - >-
+        Developed financial and workforce planning tools covering utilization, billable
+        hours, budget forecasting and monthly rollover calculations.
+
+  - org: GBCS Group
+    role: Backend Developer
+    type: Internship
+    when: Dec 2025 — Mar 2026
+    where: Remote
+    points:
+      - >-
+        Reverse-engineered a production Django REST Framework backend, mapping middleware,
+        API routing, service boundaries and deployment dependencies into an end-to-end
+        architecture reference.
+      - >-
+        Found undocumented service dependencies and environment-specific config that
+        affected authentication and deployment.
+      - >-
+        Validated the diagrams against production with the backend team and wrote onboarding
+        docs on request flows, component ownership and system dependencies.
+
+  - org: AI Made Easier
+    role: Software Engineer
+    type: Internship
+    when: Sep 2025 — Feb 2026
+    where: Remote
+    points:
+      - >-
+        Owned the architecture and delivery of a WordPress migration, rebuilding the product
+        on Next.js and Node.js and deploying a custom full-stack platform on Vercel.
+      - >-
+        Designed API routes and data flows for course content, blog publishing and
+        newsletter workflows.
+      - >-
+        Reached a 90+ Lighthouse performance score and cut load times to under 3 seconds.
+
+  - org: Yungle
+    role: Full Stack Developer
+    type: Internship
+    when: Nov 2024 — Feb 2025
+    where: Remote
+    points:
+      - >-
+        Restored broken React Native and Node.js login flows by tracing client-server
+        requests and refactoring session logic.
+      - >-
+        Designed token-based auth and reusable Express authorization middleware for
+        protected routes and user-level access control.
+      - >-
+        Refactored backend data-retrieval logic to eliminate inconsistent API responses.
+
+  - org: Binghamton University
+    role: B.S. Computer Science
+    when: Aug 2021 — May 2026
+    detail: Thomas J. Watson College of Engineering and Applied Science.
+
+stack: [C++, Python, TypeScript, JavaScript, Node.js, Express, FastAPI, Next.js, React, PostgreSQL, MongoDB, Supabase, Docker, Linux]

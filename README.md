@@ -1,43 +1,28 @@
-# Portfolio
+# fernando.oliveira
 
-Personal site + blog built with [Jekyll](https://jekyllrb.com) and hosted on GitHub Pages.
+My personal site: a portfolio of the things I've built, my experience, and a blog where I write about systems, backend engineering and whatever I'm currently curious about.
 
-Live at **https://oliveiramnando.github.io/portfolio/** (once Pages is enabled).
+**→ [oliveiramnando.github.io/portfolio](https://oliveiramnando.github.io/portfolio/)**
 
-## Where to edit things
+## About me
 
-| What | File |
-|---|---|
-| Name, tagline, location, social links | `_config.yml` |
-| Intro paragraph | `index.html` (hero section) |
-| Projects (set `featured: true` to show on home) | `_data/projects.yml` |
-| Profile photo | drop a file in `assets/img/` and point `author.avatar` at it |
-| Colors / fonts | top of `assets/css/style.css` (`--accent`, etc.) |
-| Blog posts | `_posts/YYYY-MM-DD-title.md` (template in `_drafts/`) |
+I'm a software engineer at Evolytix and a Computer Science graduate of Binghamton University, based in New York. I like making software fast and dependable, and figuring out why it isn't. I'm most interested in backend engineering, distributed systems, databases and fintech.
 
-## Deploy to GitHub Pages
+## What's on the site
 
-1. Commit and push to `main`:
-   ```bash
-   git add .
-   git commit -m "Initial portfolio site"
-   git push -u origin main
-   ```
-2. On GitHub: **Settings → Pages → Build and deployment → Source: "Deploy from a branch"**,
-   branch **main**, folder **/ (root)** → Save.
-3. Wait ~1 minute; the site appears at `https://oliveiramnando.github.io/portfolio/`.
+- **Featured projects**: [Tango](https://github.com/oliveiramnando/tango-chat), [LeetNode](https://github.com/oliveiramnando/LeetNode), [FinWiz](https://github.com/bucs445fall2025/FinWiz) and [Curiosity](https://github.com/oliveiramnando/curiosity), with a dedicated page going deeper into each one
+- **Experience**: where I've worked and what I built there
+- **Blog**: longer write-ups, with an RSS feed
+- **Small details**: light and dark themes, a terminal-inspired design, and a live New York clock
 
-**Want the shorter URL `https://oliveiramnando.github.io`?** Rename the repo to
-`oliveiramnando.github.io` and set `baseurl: ""` in `_config.yml`.
+## Built with
 
-## Run locally (optional)
+- [Jekyll](https://jekyllrb.com), hosted on [GitHub Pages](https://pages.github.com)
+- Hand-written HTML, CSS and a little vanilla JavaScript, with no frameworks or build step
+- [IBM Plex Sans and Plex Mono](https://www.ibm.com/plex/)
+- Content kept in plain data files (`_data/`) and Markdown posts (`_posts/`)
 
-Requires Ruby (on Windows: [RubyInstaller](https://rubyinstaller.org) with DevKit).
+## Contact
 
-```bash
-bundle install
-bundle exec jekyll serve --livereload
-# open http://localhost:4000/portfolio/
-```
-
-Add `--drafts` to preview posts in `_drafts/`.
+- GitHub: [@oliveiramnando](https://github.com/oliveiramnando)
+- LinkedIn: [in/folivei2](https://www.linkedin.com/in/folivei2/)

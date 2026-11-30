@@ -2,44 +2,92 @@
 #  Projects
 #  - featured: true  -> shown on the home page (in this order)
 #  - every project is listed on /projects/
-#  - links are optional; leave blank or delete to hide
+#  - short: one-liner for the home page; summary + points show on /projects/
+#  - optional: when (date range, shown instead of year), points (highlights),
+#    repo, demo. Leave blank or delete to hide.
 # ---------------------------------------------------------------
 
-- title: Project One
+- title: Tango
   featured: true
   year: 2026
+  when: Oct 2026 — now
+  short: >-
+    End-to-end encrypted terminal messenger in C++20. A custom load generator found 7 concurrency bugs; fixing them took throughput from under 1,000 to over 400,000 messages/sec.
   summary: >-
-    One or two sentences on what it does and the problem it solves.
-    Placeholder — replace with your own project.
-  tags: [Python, FastAPI, PostgreSQL]
-  repo: https://github.com/oliveiramnando
+    An end-to-end encrypted terminal messenger in C++20, built to learn systems
+    programming and applied cryptography. Users log in to a multithreaded relay
+    server with an Ed25519 identity and chat over signed X25519 key exchanges and
+    XChaCha20-Poly1305 encryption, so the server routes messages but can't read or forge them.
+  points:
+    - >-
+      Wrote a load generator running hundreds of concurrent clients that measures
+      throughput, latency percentiles, fairness and message loss.
+    - >-
+      It surfaced 7 server bugs (corrupted frames from concurrent writers, a global
+      lock that let one slow client freeze the server, a 40 ms Nagle delay and more).
+      Fixing them took throughput from under 1,000 to over 400,000 messages/sec.
+    - >-
+      Numbered, authenticated messages reject replays and reordering. 64 tests run
+      under ASan/UBSan in GitHub Actions on Ubuntu and macOS.
+  tags: [C++20, libsodium, TCP, Multithreading, Cryptography]
+  repo: https://github.com/oliveiramnando/tango-chat
   demo: ""
 
-- title: Project Two
+- title: LeetNode
   featured: true
   year: 2026
+  when: Feb 2026 — Jul 2026
+  short: >-
+    Social platform for LeetCode users with topic-based problem recommendations, friend leaderboards and group streaks.
   summary: >-
-    What you built, who it's for, and one result worth bragging about
-    (users, speed-up, award, etc.).
-  tags: [TypeScript, React]
-  repo: https://github.com/oliveiramnando
-  demo: ""
+    A full-stack social platform for LeetCode users. Sign in with GitHub, link your
+    LeetCode account through GitHub identity matching, and import your public
+    profile and submission history.
+  points:
+    - >-
+      Analyzes recent submissions to find topic-level strengths and weaknesses, then
+      recommends problems where you need work.
+    - >-
+      Follow friends, see what they've solved, compete on a friends leaderboard, and
+      keep group streaks where everyone solves at least one problem a day.
+  tags: [Next.js, TypeScript, Node.js, Express, MongoDB, GitHub OAuth]
+  repo: https://github.com/oliveiramnando/LeetNode
+  demo: https://leetnode-nine.vercel.app/
 
-- title: TCP Chat
+- title: FinWiz
   featured: true
   year: 2025
+  when: Aug 2025 — Dec 2025
+  short: >-
+    Personal finance platform with Plaid account aggregation and Monte Carlo portfolio simulations. Team project; I led the backend.
   summary: >-
-    Placeholder description — a multi-client chat server over raw TCP sockets.
-    Edit to describe your actual project.
-  tags: [Networking, Sockets]
-  repo: https://github.com/oliveiramnando/tcp-chat
+    A containerized personal finance platform that pulls real account data through
+    Plaid and runs investment simulations and risk analysis in a Python quant service.
+    Team project; I led the backend.
+  points:
+    - >-
+      Aggregates bank, credit and investment accounts in one dashboard with real-time
+      balances, paginated transactions and automatic spending categorization.
+    - >-
+      Secure auth with hashed passwords, JWT sessions and email verification;
+      Plaid tokens and statement data encrypted at rest with AES-GCM.
+    - >-
+      Monte Carlo simulations for single assets and diversified portfolios to estimate
+      expected returns, variance and risk.
+  tags: [Express, FastAPI, Python, MongoDB, Docker, Plaid]
+  repo: https://github.com/bucs445fall2025/FinWiz
   demo: ""
 
-- title: Older Project
-  featured: false
-  year: 2024
+- title: Curiosity
+  featured: true
+  year: 2026
+  when: Nov 2026 — now
+  short: >-
+    Experiments and simulations I built simply because I was curious, starting with a falling-sand simulation.
   summary: >-
-    Not featured on the home page, but still listed on the Projects page.
-  tags: [Rust]
-  repo: ""
+    A collection of things I built simply because I was curious: experiments,
+    simulations and small projects exploring computer science, math and
+    programming, starting with a falling-sand simulation.
+  tags: [C++, Simulation, Creative coding]
+  repo: https://github.com/oliveiramnando/curiosity
   demo: ""

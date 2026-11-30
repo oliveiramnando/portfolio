@@ -1,19 +1,33 @@
 {% assign p = include.project %}
+{% if p.repo and p.repo != "" %}
+  {% assign path = p.repo | remove: "https://github.com/" | remove: "http://github.com/" %}
+{% else %}
+  {% assign path = p.title | slugify | prepend: "~/projects/" %}
+{% endif %}
 <article class="card project">
-  <div class="card-top">
-    <h3>{{ p.title }}</h3>
-    {% if p.year %}<span class="muted small">{{ p.year }}</span>{% endif %}
+  <div class="card-bar" aria-hidden="true">
+    <span class="lights"><i></i><i></i><i></i></span>
+    <span class="card-path">{{ path }}</span>
+    {% if p.when and p.when != "" %}<span class="card-year">{{ p.when }}</span>{% elsif p.year %}<span class="card-year">{{ p.year }}</span>{% endif %}
   </div>
-  <p>{{ p.summary }}</p>
-  {% if p.tags %}
-  <ul class="tags" aria-label="Technologies">
-    {% for t in p.tags %}<li>{{ t }}</li>{% endfor %}
-  </ul>
-  {% endif %}
-  {% capture links %}
-    {% if p.repo and p.repo != "" %}<a href="{{ p.repo }}">Code &rarr;</a>{% endif %}
-    {% if p.demo and p.demo != "" %}<a href="{{ p.demo }}">Live demo &rarr;</a>{% endif %}
-  {% endcapture %}
-  {% assign links = links | strip %}
-  {% if links != "" %}<p class="card-links">{{ links }}</p>{% endif %}
+  <div class="card-body">
+    <h3>{% if include.index %}<span class="card-num">{{ include.index | prepend: "0" | slice: -2, 2 }}</span>{% endif %}{{ p.title }}</h3>
+    {% if include.full %}
+      <p>{{ p.summary }}</p>
+      {% if p.points %}<ul class="xp-points">{% for pt in p.points %}<li>{{ pt }}</li>{% endfor %}</ul>{% endif %}
+    {% else %}
+      <p>{{ p.short | default: p.summary }}</p>
+    {% endif %}
+    {% if p.tags %}
+    <ul class="tags" aria-label="Technologies">
+      {% for t in p.tags %}<li>{{ t | downcase }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% capture links %}
+      {% if p.repo and p.repo != "" %}<a href="{{ p.repo }}">→ code</a>{% endif %}
+      {% if p.demo and p.demo != "" %}<a href="{{ p.demo }}">→ live demo</a>{% endif %}
+    {% endcapture %}
+    {% assign links = links | strip %}
+    {% if links != "" %}<p class="card-links">{{ links }}</p>{% endif %}
+  </div>
 </article>

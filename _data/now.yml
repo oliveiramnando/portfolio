@@ -1,0 +1,17 @@
+# ---------------------------------------------------------------
+#  "Currently" section on the home page — life outside (and inside) code.
+#  Edit freely; add or remove lines. Keep values short.
+# ---------------------------------------------------------------
+updated: 2026-11-30          # shown as "last updated"
+
+rows:
+  - key: building
+    value: "Multi-user rooms and an event-loop server for Tango"
+  - key: reading
+    value: "Designing Data-Intensive Applications"    # TODO
+  - key: listening
+    value: "Whatever's on repeat this week"           # TODO
+  - key: exploring
+    value: "A new NYC neighborhood every weekend"     # TODO
+  - key: off-screen
+    value: "A hobby — running, cooking, climbing…"    # TODO
