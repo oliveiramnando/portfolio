@@ -18,7 +18,7 @@ I'm a software engineer at Evolytix and a Computer Science graduate of Binghamto
 ## Built with
 
 - [Jekyll](https://jekyllrb.com), hosted on [GitHub Pages](https://pages.github.com)
-- Hand-written HTML, CSS and a little vanilla JavaScript, with no frameworks or build step
+- HTML, CSS and a little vanilla JavaScript, with no frameworks or build step
 - [IBM Plex Sans and Plex Mono](https://www.ibm.com/plex/)
 - Content kept in plain data files (`_data/`) and Markdown posts (`_posts/`)
 
